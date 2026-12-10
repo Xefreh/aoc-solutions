@@ -12,16 +12,16 @@ public class Y2026 {
     	
         switch (day) {
             case 1 -> {
-                IO.println(Day01.part1(input));
-                IO.println(Day01.part2(input));
+                System.out.println(Day01.part1(input));
+                System.out.println(Day01.part2(input));
             }
             case 2 -> {
-            	IO.println(Day02.part1(input));
-            	IO.println(Day02.part2(input));
+            	System.out.println(Day02.part1(input));
+            	System.out.println(Day02.part2(input));
             }
             case 3 -> {
-            	IO.println(Day03.part1(input));
-            	IO.println(Day03.part2(input));
+            	System.out.println(Day03.part1(input));
+            	System.out.println(Day03.part2(input));
             }
             default -> throw new IllegalArgumentException("No solution for 2026 day %d".formatted(day));
         }
