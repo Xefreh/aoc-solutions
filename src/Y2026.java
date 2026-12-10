@@ -3,6 +3,7 @@ import java.util.List;
 
 import aoc.y2026.Day01;
 import aoc.y2026.Day02;
+import aoc.y2026.Day03;
 
 public class Y2026 {
 
@@ -17,6 +18,10 @@ public class Y2026 {
             case 2 -> {
             	IO.println(Day02.part1(input));
             	IO.println(Day02.part2(input));
+            }
+            case 3 -> {
+            	IO.println(Day03.part1(input));
+            	IO.println(Day03.part2(input));
             }
             default -> throw new IllegalArgumentException("No solution for 2026 day %d".formatted(day));
         }
