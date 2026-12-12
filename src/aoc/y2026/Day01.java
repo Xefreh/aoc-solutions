@@ -6,27 +6,29 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
-public class Day01 {
+import aoc.Solution;
 
-    public static int part1(List<String> input) {
+public class Day01 implements Solution {
+
+    public int part1(List<String> input) {
         return multiplyIds(mostCommonIds(input));
     }
 
-    public static int part2(List<String> input) {
+    public int part2(List<String> input) {
         return multiplyIds(leastCommonIds(input));
     }
 
-    private static List<Entry<Integer, Integer>> mostCommonIds(List<String> input) {
+    private List<Entry<Integer, Integer>> mostCommonIds(List<String> input) {
         List<Entry<Integer, Integer>> sortedEntries = sortedEntries(input);
         int size = sortedEntries.size();
         return sortedEntries.subList(size - 3, size);
     }
 
-    private static List<Entry<Integer, Integer>> leastCommonIds(List<String> input) {
+    private List<Entry<Integer, Integer>> leastCommonIds(List<String> input) {
         return sortedEntries(input).subList(0, 3);
     }
 
-    private static List<Entry<Integer, Integer>> sortedEntries(List<String> input) {
+    private List<Entry<Integer, Integer>> sortedEntries(List<String> input) {
         Map<Integer, Integer> idFrequencies = new HashMap<>();
 
         for (String line : input) {
@@ -39,7 +41,7 @@ public class Day01 {
         return sortedEntries;
     }
 
-    private static int multiplyIds(List<Entry<Integer, Integer>> ids) {
+    private int multiplyIds(List<Entry<Integer, Integer>> ids) {
         int product = 1;
 
         for (Entry<Integer, Integer> entry : ids) {

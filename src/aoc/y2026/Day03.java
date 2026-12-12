@@ -5,11 +5,13 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public class Day03 {
+import aoc.Solution;
+
+public class Day03 implements Solution {
 
     private record TreeCoord(int x, int y) {}
 
-    public static int part1(List<String> map) {
+    public int part1(List<String> map) {
         int count = 0;
         for (int y = 0; y < map.size(); y++) {
             List<TreeCoord> trees = treesInRow(map.get(y), y);
@@ -27,7 +29,7 @@ public class Day03 {
         return count;
     }
 
-    public static int part2(List<String> map) {
+    public int part2(List<String> map) {
         List<TreeCoord> trees = new ArrayList<>();
         for (int y = 0; y < map.size(); y++) {
             trees.addAll(treesInRow(map.get(y), y));
@@ -54,7 +56,7 @@ public class Day03 {
         return squares.size();
     }
 
-    private static List<TreeCoord> treesInRow(String row, int y) {
+    private List<TreeCoord> treesInRow(String row, int y) {
         List<TreeCoord> trees = new ArrayList<>();
         for (int x = 0; x < row.length(); x++) {
             if (row.charAt(x) == '#') {
@@ -64,7 +66,7 @@ public class Day03 {
         return trees;
     }
 
-    private static boolean hasTree(List<String> map, int x, int y) {
+    private boolean hasTree(List<String> map, int x, int y) {
         if (y < 0 || y >= map.size()) {
             return false;
         }

@@ -2,6 +2,7 @@ package aoc;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 import aoc.y2026.Day01;
 import aoc.y2026.Day02;
@@ -10,22 +11,19 @@ import aoc.y2026.Day03;
 public class Y2026 {
 
     public static void run(int day) throws IOException {
-    	List<String> input = Input.read(2026, day);
-    	
-        switch (day) {
-            case 1 -> {
-                System.out.println(Day01.part1(input));
-                System.out.println(Day01.part2(input));
-            }
-            case 2 -> {
-            	System.out.println(Day02.part1(input));
-            	System.out.println(Day02.part2(input));
-            }
-            case 3 -> {
-            	System.out.println(Day03.part1(input));
-            	System.out.println(Day03.part2(input));
-            }
-            default -> throw new IllegalArgumentException("No solution for 2026 day %d".formatted(day));
+        Map<Integer, Solution> solutions = Map.of(
+                1, new Day01(),
+                2, new Day02(),
+                3, new Day03());
+        Solution solution = solutions.get(day);
+
+        if (solution == null) {
+            throw new IllegalArgumentException("No solution for 2026 day " + day);
         }
+
+        List<String> input = Input.read(2026, day);
+
+        System.out.println(solution.part1(input));
+        System.out.println(solution.part2(input));
     }
 }
