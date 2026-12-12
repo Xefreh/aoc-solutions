@@ -40,12 +40,6 @@ public class Day01 implements Solution {
     }
 
     private int multiplyIds(List<Entry<Integer, Integer>> ids) {
-        var product = 1;
-
-        for (var entry : ids) {
-            product *= entry.getKey();
-        }
-
-        return product;
+        return ids.stream().mapToInt(Entry::getKey).reduce(1, (product, id) -> product * id);
     }
 }
