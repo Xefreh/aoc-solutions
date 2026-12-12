@@ -1,7 +1,8 @@
+package aoc;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import aoc.Y2026;
 import org.junit.jupiter.api.Test;
 
 class Y2026Test {
