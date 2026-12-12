@@ -1,11 +1,10 @@
 package aoc.y2026;
 
+import aoc.Solution;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map.Entry;
-
-import aoc.Solution;
 
 public class Day01 implements Solution {
 

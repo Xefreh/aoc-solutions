@@ -1,8 +1,7 @@
 package aoc.y2026;
 
-import java.util.List;
-
 import aoc.Solution;
+import java.util.List;
 
 public class Day02 implements Solution {
 

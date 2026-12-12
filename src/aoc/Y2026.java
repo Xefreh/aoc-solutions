@@ -1,11 +1,10 @@
 package aoc;
 
-import java.io.IOException;
-import java.util.Map;
-
 import aoc.y2026.Day01;
 import aoc.y2026.Day02;
 import aoc.y2026.Day03;
+import java.io.IOException;
+import java.util.Map;
 
 public class Y2026 {
 
