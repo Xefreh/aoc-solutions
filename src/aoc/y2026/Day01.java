@@ -3,7 +3,6 @@ package aoc.y2026;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Map.Entry;
 
 import aoc.Solution;
@@ -19,8 +18,8 @@ public class Day01 implements Solution {
     }
 
     private List<Entry<Integer, Integer>> mostCommonIds(List<String> input) {
-        List<Entry<Integer, Integer>> sortedEntries = sortedEntries(input);
-        int size = sortedEntries.size();
+        var sortedEntries = sortedEntries(input);
+        var size = sortedEntries.size();
         return sortedEntries.subList(size - 3, size);
     }
 
@@ -29,22 +28,22 @@ public class Day01 implements Solution {
     }
 
     private List<Entry<Integer, Integer>> sortedEntries(List<String> input) {
-        Map<Integer, Integer> idFrequencies = new HashMap<>();
+        var idFrequencies = new HashMap<Integer, Integer>();
 
-        for (String line : input) {
-            int id = Integer.parseInt(line);
+        for (var line : input) {
+            var id = Integer.parseInt(line);
             idFrequencies.merge(id, 1, Integer::sum);
         }
 
-        List<Entry<Integer, Integer>> sortedEntries = new ArrayList<>(idFrequencies.entrySet());
+        var sortedEntries = new ArrayList<>(idFrequencies.entrySet());
         sortedEntries.sort(Entry.comparingByValue());
         return sortedEntries;
     }
 
     private int multiplyIds(List<Entry<Integer, Integer>> ids) {
-        int product = 1;
+        var product = 1;
 
-        for (Entry<Integer, Integer> entry : ids) {
+        for (var entry : ids) {
             product *= entry.getKey();
         }
 

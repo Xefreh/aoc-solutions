@@ -13,7 +13,7 @@ class InputTest {
 
     @Test
     void readsAllLinesFromZeroPaddedDayFile() throws IOException {
-        Path file = Path.of("inputs", "2026", "day01.txt");
+        var file = Path.of("inputs", "2026", "day01.txt");
 
         assertEquals(Files.readAllLines(file), Input.read(2026, 1));
     }

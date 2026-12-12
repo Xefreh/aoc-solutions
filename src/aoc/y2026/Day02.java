@@ -24,16 +24,16 @@ public class Day02 implements Solution {
     private final WaypointColor[] colors = WaypointColor.values();
 
     private int distanceTo(WaypointColor current, WaypointColor target) {
-        int distance = (target.ordinal() - current.ordinal() + colors.length) % colors.length;
+        var distance = (target.ordinal() - current.ordinal() + colors.length) % colors.length;
         return distance == 0 ? colors.length : distance;
     }
 
     private WaypointColor computeFarthest(WaypointColor current, int[] remaining) {
         WaypointColor farthest = null;
-        int maxDistance = 0;
-        for (WaypointColor color : colors) {
+        var maxDistance = 0;
+        for (var color : colors) {
             if (remaining[color.ordinal()] > 0) {
-                int distance = distanceTo(current, color);
+                var distance = distanceTo(current, color);
                 if (distance > maxDistance) {
                     maxDistance = distance;
                     farthest = color;
@@ -44,7 +44,7 @@ public class Day02 implements Solution {
     }
 
     private WaypointColor fromCode(char code) {
-        for (WaypointColor color : colors) {
+        for (var color : colors) {
             if (color.code == code) {
                 return color;
             }
@@ -53,12 +53,12 @@ public class Day02 implements Solution {
     }
 
     public int part1(List<String> input) {
-        char[] waypoints = input.get(0).toCharArray();
-        int totalDistance = 0;
-        WaypointColor curr = WaypointColor.RED;
+        var waypoints = input.get(0).toCharArray();
+        var totalDistance = 0;
+        var curr = WaypointColor.RED;
 
-        for (char waypoint : waypoints) {
-            WaypointColor next = fromCode(waypoint);
+        for (var waypoint : waypoints) {
+            var next = fromCode(waypoint);
             totalDistance += distanceTo(curr, next);
             curr = next;
         }
@@ -67,13 +67,13 @@ public class Day02 implements Solution {
     }
 
     public int part2(List<String> input) {
-        int[] remaining = countWaypoints(input.get(0));
-        int totalDistance = 0;
-        WaypointColor curr = WaypointColor.RED;
+        var remaining = countWaypoints(input.get(0));
+        var totalDistance = 0;
+        var curr = WaypointColor.RED;
 
         WaypointColor next;
         while ((next = computeFarthest(curr, remaining)) != null) {
-            int target = next.ordinal();
+            var target = next.ordinal();
             totalDistance += distanceTo(curr, next) + (remaining[target] - 1) * distanceTo(next, next);
             remaining[target] = 0;
             curr = next;
@@ -83,8 +83,8 @@ public class Day02 implements Solution {
     }
 
     private int[] countWaypoints(String waypoints) {
-        int[] counts = new int[colors.length];
-        for (char waypoint : waypoints.toCharArray()) {
+        var counts = new int[colors.length];
+        for (var waypoint : waypoints.toCharArray()) {
             counts[fromCode(waypoint).ordinal()]++;
         }
         return counts;
