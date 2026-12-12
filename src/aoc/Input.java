@@ -9,8 +9,8 @@ import java.util.List;
 public class Input {
 
     public static List<String> read(int year, int day) throws IOException {
-        var filename = "day%02d.txt".formatted(day);
-        var path = Path.of("inputs", String.valueOf(year), filename);
+        String filename = "day%02d.txt".formatted(day);
+        Path path = Path.of("inputs", String.valueOf(year), filename);
 
         try {
             return Files.readAllLines(path);

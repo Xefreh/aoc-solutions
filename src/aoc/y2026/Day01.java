@@ -4,6 +4,7 @@ import aoc.Solution;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Map.Entry;
 
 public class Day01 implements Solution {
@@ -19,8 +20,8 @@ public class Day01 implements Solution {
     }
 
     private List<Entry<Integer, Integer>> mostCommonIds(List<String> input) {
-        var sortedEntries = sortedEntries(input);
-        var size = sortedEntries.size();
+        List<Entry<Integer, Integer>> sortedEntries = sortedEntries(input);
+        int size = sortedEntries.size();
         return sortedEntries.subList(size - 3, size);
     }
 
@@ -29,14 +30,14 @@ public class Day01 implements Solution {
     }
 
     private List<Entry<Integer, Integer>> sortedEntries(List<String> input) {
-        var idFrequencies = new HashMap<Integer, Integer>();
+        Map<Integer, Integer> idFrequencies = new HashMap<>();
 
-        for (var line : input) {
-            var id = Integer.parseInt(line);
+        for (String line : input) {
+            int id = Integer.parseInt(line);
             idFrequencies.merge(id, 1, Integer::sum);
         }
 
-        var sortedEntries = new ArrayList<>(idFrequencies.entrySet());
+        List<Entry<Integer, Integer>> sortedEntries = new ArrayList<>(idFrequencies.entrySet());
         sortedEntries.sort(Entry.comparingByValue());
         return sortedEntries;
     }

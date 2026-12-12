@@ -22,7 +22,7 @@ class Day01Test {
 
     @Test
     void usesEachIdOnceWhenThereAreExactlyThreeDistinctIds() {
-        var ids = List.of("12", "3", "12", "5");
+        List<String> ids = List.of("12", "3", "12", "5");
 
         assertEquals(180, day.part1(ids));
         assertEquals(180, day.part2(ids));

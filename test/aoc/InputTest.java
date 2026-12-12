@@ -12,14 +12,14 @@ class InputTest {
 
     @Test
     void readsAllLinesFromZeroPaddedDayFile() throws IOException {
-        var file = Path.of("inputs", "2026", "day01.txt");
+        Path file = Path.of("inputs", "2026", "day01.txt");
 
         assertEquals(Files.readAllLines(file), Input.read(2026, 1));
     }
 
     @Test
     void reportsThePathOfAMissingFile() {
-        var error = assertThrows(IllegalArgumentException.class, () -> Input.read(0, 7));
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> Input.read(0, 7));
 
         assertEquals("Input file not found: " + Path.of("inputs", "0", "day07.txt"), error.getMessage());
     }

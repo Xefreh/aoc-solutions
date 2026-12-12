@@ -9,7 +9,7 @@ class Y2026Test {
 
     @Test
     void rejectsUnsupportedDayBeforeReadingInput() {
-        var error = assertThrows(IllegalArgumentException.class, () -> Y2026.run(99));
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> Y2026.run(99));
 
         assertEquals("No solution for 2026 day 99", error.getMessage());
     }

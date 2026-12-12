@@ -22,7 +22,7 @@ class Day02Test {
 
     @Test
     void countsAFullLapForARepeatedColor() {
-        var input = List.of("oov");
+        List<String> input = List.of("oov");
 
         assertEquals(11, day.part1(input));
         assertEquals(13, day.part2(input));
@@ -30,7 +30,7 @@ class Day02Test {
 
     @Test
     void rejectsUnknownColors() {
-        var input = List.of("x");
+        List<String> input = List.of("x");
 
         assertThrows(IllegalArgumentException.class, () -> day.part1(input));
         assertThrows(IllegalArgumentException.class, () -> day.part2(input));

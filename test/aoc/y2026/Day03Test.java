@@ -11,7 +11,7 @@ class Day03Test {
 
     @Test
     void countsATiltedSquareOnlyInPartTwo() {
-        var map = List.of(".#.", "#.#", ".#.");
+        List<String> map = List.of(".#.", "#.#", ".#.");
 
         assertEquals(0, day.part1(map));
         assertEquals(1, day.part2(map));
@@ -19,7 +19,7 @@ class Day03Test {
 
     @Test
     void countsOverlappingSquaresOfDifferentSizesOnceEach() {
-        var map = List.of("###", "###", "###");
+        List<String> map = List.of("###", "###", "###");
 
         assertEquals(5, day.part1(map));
         assertEquals(6, day.part2(map));
@@ -27,7 +27,7 @@ class Day03Test {
 
     @Test
     void ignoresANonSquareRectangle() {
-        var map = List.of("#.#", "#.#");
+        List<String> map = List.of("#.#", "#.#");
 
         assertEquals(0, day.part1(map));
         assertEquals(0, day.part2(map));

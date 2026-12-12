@@ -9,7 +9,7 @@ class MainTest {
 
     @Test
     void rejectsUnsupportedYear() {
-        var error = assertThrows(IllegalArgumentException.class, () -> Main.main(new String[] {"2025"}));
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> Main.main(new String[] {"2025"}));
 
         assertEquals("No solution for year 2025", error.getMessage());
     }
