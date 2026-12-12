@@ -50,6 +50,7 @@ public class Day02 implements Solution {
         }
     }
 
+    @Override
     public int part1(List<String> input) {
         var waypoints = input.get(0).toCharArray();
         var totalDistance = 0;
@@ -64,6 +65,7 @@ public class Day02 implements Solution {
         return totalDistance;
     }
 
+    @Override
     public int part2(List<String> input) {
         var remaining = countWaypoints(input.get(0));
         var totalDistance = 0;

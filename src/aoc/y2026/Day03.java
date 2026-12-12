@@ -10,6 +10,7 @@ public class Day03 implements Solution {
 
     private record TreeCoord(int x, int y) {}
 
+    @Override
     public int part1(List<String> map) {
         var count = 0;
         for (var y = 0; y < map.size(); y++) {
@@ -28,6 +29,7 @@ public class Day03 implements Solution {
         return count;
     }
 
+    @Override
     public int part2(List<String> map) {
         var trees = new ArrayList<TreeCoord>();
         for (var y = 0; y < map.size(); y++) {

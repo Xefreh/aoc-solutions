@@ -8,10 +8,12 @@ import java.util.Map.Entry;
 
 public class Day01 implements Solution {
 
+    @Override
     public int part1(List<String> input) {
         return multiplyIds(mostCommonIds(input));
     }
 
+    @Override
     public int part2(List<String> input) {
         return multiplyIds(leastCommonIds(input));
     }
