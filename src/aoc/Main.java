@@ -10,7 +10,7 @@ public class Main {
 
         switch (year) {
             case 2026 -> Y2026.run(day);
-            default -> throw new IllegalArgumentException("No solution for year %d".formatted(year));
+            default -> throw new IllegalArgumentException("No solution for year " + year);
         }
     }
 }
