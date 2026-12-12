@@ -18,37 +18,36 @@ public class Day02 implements Solution {
         private WaypointColor(char code) {
             this.code = code;
         }
-    }
 
-    private final WaypointColor[] colors = WaypointColor.values();
+        private int distanceTo(WaypointColor target) {
+            var colorCount = values().length;
+            var distance = (target.ordinal() - ordinal() + colorCount) % colorCount;
+            return distance == 0 ? colorCount : distance;
+        }
 
-    private int distanceTo(WaypointColor current, WaypointColor target) {
-        var distance = (target.ordinal() - current.ordinal() + colors.length) % colors.length;
-        return distance == 0 ? colors.length : distance;
-    }
-
-    private WaypointColor computeFarthest(WaypointColor current, int[] remaining) {
-        WaypointColor farthest = null;
-        var maxDistance = 0;
-        for (var color : colors) {
-            if (remaining[color.ordinal()] > 0) {
-                var distance = distanceTo(current, color);
-                if (distance > maxDistance) {
-                    maxDistance = distance;
-                    farthest = color;
+        private WaypointColor computeFarthest(int[] remaining) {
+            WaypointColor farthest = null;
+            var maxDistance = 0;
+            for (var color : values()) {
+                if (remaining[color.ordinal()] > 0) {
+                    var distance = distanceTo(color);
+                    if (distance > maxDistance) {
+                        maxDistance = distance;
+                        farthest = color;
+                    }
                 }
             }
+            return farthest;
         }
-        return farthest;
-    }
 
-    private WaypointColor fromCode(char code) {
-        for (var color : colors) {
-            if (color.code == code) {
-                return color;
+        private static WaypointColor fromCode(char code) {
+            for (var color : values()) {
+                if (color.code == code) {
+                    return color;
+                }
             }
+            throw new IllegalArgumentException("Unknown waypoint code: " + code);
         }
-        throw new IllegalArgumentException("Unknown waypoint code: " + code);
     }
 
     public int part1(List<String> input) {
@@ -57,8 +56,8 @@ public class Day02 implements Solution {
         var curr = WaypointColor.RED;
 
         for (var waypoint : waypoints) {
-            var next = fromCode(waypoint);
-            totalDistance += distanceTo(curr, next);
+            var next = WaypointColor.fromCode(waypoint);
+            totalDistance += curr.distanceTo(next);
             curr = next;
         }
 
@@ -71,9 +70,9 @@ public class Day02 implements Solution {
         var curr = WaypointColor.RED;
 
         WaypointColor next;
-        while ((next = computeFarthest(curr, remaining)) != null) {
+        while ((next = curr.computeFarthest(remaining)) != null) {
             var target = next.ordinal();
-            totalDistance += distanceTo(curr, next) + (remaining[target] - 1) * distanceTo(next, next);
+            totalDistance += curr.distanceTo(next) + (remaining[target] - 1) * next.distanceTo(next);
             remaining[target] = 0;
             curr = next;
         }
@@ -82,9 +81,9 @@ public class Day02 implements Solution {
     }
 
     private int[] countWaypoints(String waypoints) {
-        var counts = new int[colors.length];
+        var counts = new int[WaypointColor.values().length];
         for (var waypoint : waypoints.toCharArray()) {
-            counts[fromCode(waypoint).ordinal()]++;
+            counts[WaypointColor.fromCode(waypoint).ordinal()]++;
         }
         return counts;
     }
