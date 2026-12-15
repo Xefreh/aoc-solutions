@@ -4,6 +4,8 @@ import aoc.y2026.Day01;
 import aoc.y2026.Day02;
 import aoc.y2026.Day03;
 import aoc.y2026.Day04;
+import aoc.y2026.Day05;
+
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
@@ -15,7 +17,8 @@ public class Y2026 {
                 1, new Day01(),
                 2, new Day02(),
                 3, new Day03(),
-                4, new Day04());
+                4, new Day04(),
+                5, new Day05());
         Solution solution = solutions.get(day);
 
         if (solution == null) {
