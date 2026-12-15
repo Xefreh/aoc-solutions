@@ -3,5 +3,13 @@
 .classpath
 .settings/
 
+# Intellij IDEA
+.idea/
+aoc-solutions.iml
+
 # Compiled Java output
 bin/
+
+# Codex
+.codex/
+
