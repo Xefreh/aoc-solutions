@@ -12,3 +12,9 @@ The user writes their Advent of Code 2026 solutions by hand to practice reasonin
 - Never add comments to code in this repository.
 
 Help directly with repository tooling when the user asks for it.
+
+## Java formatting
+
+Use the open-java-format version in `.open-java-format-version`. After each authorized Java edit, run `open-java-format --replace path/to/File.java` on the file you changed. During intermediate edits, add `--skip-removing-unused-imports` to preserve imports you still plan to use.
+
+Before committing, run `git hook run pre-commit` to check staged Java files. If the hook is unavailable, run `open-java-format --dry-run --set-exit-if-changed` with the paths you changed. Resolve formatting issues in your own edits and stage the fixes. Leave unrelated work and in-progress puzzle solutions untouched.
