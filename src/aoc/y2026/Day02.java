@@ -15,7 +15,7 @@ public class Day02 implements Solution {
 
         private final char code;
 
-        private WaypointColor(char code) {
+        WaypointColor(char code) {
             this.code = code;
         }
 
@@ -52,7 +52,7 @@ public class Day02 implements Solution {
 
     @Override
     public int part1(List<String> input) {
-        char[] waypoints = input.get(0).toCharArray();
+        char[] waypoints = input.getFirst().toCharArray();
         int totalDistance = 0;
         WaypointColor curr = WaypointColor.RED;
 
